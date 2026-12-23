@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it, expect } from "vite-plus/test";
@@ -160,6 +161,7 @@ describe("knots field guide contract", () => {
       ).toBe(true);
     }
 
+    execFileSync("node", ["scripts/counter-pages.js"]);
     const counterPages = JSON.parse(readFileSync("counter/.generated-pages.json", "utf8"));
     expect(counterPages).toContain("/knots");
     for (const knot of KNOTS) {
