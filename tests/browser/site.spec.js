@@ -9,6 +9,9 @@ const routes = [
   "/cosmos",
   "/hover-lab",
   "/vessels",
+  "/knots",
+  "/knots/clove-hitch",
+  "/knots/farrimond-friction-hitch",
   "/iteration-and-play",
   "/compiled-queries-in-scala",
 ];
@@ -60,7 +63,7 @@ test("the inline filter is gone while Cmd+K still searches the full index", asyn
   await page.screenshot({ path: test.info().outputPath("archive-without-filter.png") });
   await page.keyboard.press("Control+k");
   const menu = page.getByRole("dialog", { name: "Search", exact: true });
-  await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(23);
+  await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(34);
   await menu.getByRole("combobox", { name: "Search pages" }).fill("glossary");
   await expect(
     menu.getByRole("listbox", { name: "Pages" }).getByRole("option", { name: /Glossary/ }),

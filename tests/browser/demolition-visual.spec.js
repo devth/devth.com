@@ -12,7 +12,7 @@ for (const colorScheme of ["light", "dark"])
     await page.goto("/");
     await page.getByRole("button", { name: "Search", exact: true }).click();
     const menu = page.getByRole("dialog", { name: "Search", exact: true });
-    await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(23);
+    await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(34);
     const action = menu.getByRole("button", { name: "don't press this", exact: true });
     await expect(action).toBeVisible();
     const size = await action.boundingBox();

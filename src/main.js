@@ -107,6 +107,7 @@ onPage("main", () => {
   if (document.querySelector("[data-hover-board]")) import("./hover-lab.js");
   if (document.querySelector("[data-cosmos-stage]")) import("./cosmos.js");
   if (document.querySelector("[data-vessels]")) import("./vessels.js");
+  if (document.querySelector("[data-knots]")) import("./knots.js");
 });
 
 onPage("section.writing", (_, { on }) => {
