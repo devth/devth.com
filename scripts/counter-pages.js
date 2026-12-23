@@ -1,4 +1,5 @@
 import { readdir, writeFile } from "node:fs/promises";
+import { KNOTS } from "./knots-data.js";
 
 const posts = (await readdir(new URL("../posts/", import.meta.url)))
   .filter((file) => /^\d{4}-\d{2}-\d{2}-.+\.mdx?$/.test(file))
@@ -11,6 +12,8 @@ const pages = [
   "/cosmos",
   "/hover-lab",
   "/vessels",
+  "/knots",
+  ...KNOTS.map((knot) => `/knots/${knot.slug}`),
   "/404",
   ...posts,
 ];

@@ -39,7 +39,7 @@ test("Ctrl+K works over fullscreen Cosmos, arrows select and Escape restores foc
   const dialog = page.getByRole("dialog", { name: "Search", exact: true });
   const query = dialog.getByRole("combobox", { name: "Search pages" });
   await expect(query).toBeFocused();
-  await expect(dialog.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(23);
+  await expect(dialog.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(34);
   await query.press("ArrowDown");
   await expect(
     dialog
@@ -56,7 +56,7 @@ test("Ctrl+K works over fullscreen Cosmos, arrows select and Escape restores foc
   await dialog.getByRole("button", { name: "Clear search", exact: true }).click();
   await expect(query).toBeFocused();
   await expect(query).toHaveValue("");
-  await expect(dialog.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(23);
+  await expect(dialog.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(34);
   await expect(dialog.getByRole("button", { name: "Clear search", exact: true })).toBeHidden();
   await query.fill("about");
   await expect(
@@ -83,7 +83,7 @@ test("Ctrl+N/P selects next and previous search results without changing the que
   const dialog = page.getByRole("dialog", { name: "Search", exact: true });
   const query = dialog.getByRole("combobox", { name: "Search pages" });
   const selected = dialog.locator('[role="option"][aria-selected="true"]');
-  await expect(dialog.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(23);
+  await expect(dialog.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(34);
   await query.press("Control+n");
   await expect(selected).toContainText("About Trevor Hartman");
   await query.press("Control+n");

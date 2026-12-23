@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parseHTML } from "linkedom";
+import { KNOTS } from "./knots-data.js";
 
 const read = (path) => readFileSync(join("dist", path), "utf8");
 assert(!read("_headers").includes("noindex"), "Production must not inherit preview noindex");
 const pages = readdirSync("dist", { recursive: true }).filter((path) => path.endsWith(".html"));
-assert.equal(pages.length, 25);
+assert.equal(pages.length, 36);
 for (const path of pages) {
   const document = parseHTML(read(path)).document;
   const counter = new URL(document.querySelector(".hit-counter img").getAttribute("src"));
@@ -18,9 +19,14 @@ for (const path of pages) {
     assert(!document.querySelector('meta[name="robots"]')?.content.includes("noindex"), path);
   }
 }
-assert(!read("sitemap.xml").includes("/cosmos"));
-assert(!read("sitemap.xml").includes("/hover-lab"));
-assert(!read("sitemap.xml").includes("/vessels"));
+const sitemap = read("sitemap.xml");
+assert(!sitemap.includes("/cosmos"));
+assert(!sitemap.includes("/hover-lab"));
+assert(!sitemap.includes("/vessels"));
+assert(sitemap.includes("https://devth.com/knots</loc>"));
+for (const knot of KNOTS) {
+  assert(sitemap.includes(`https://devth.com/knots/${knot.slug}</loc>`), knot.slug);
+}
 console.log(
   `Verified ${pages.length} production pages: indexing, first-party counters, and sitemap.`,
 );

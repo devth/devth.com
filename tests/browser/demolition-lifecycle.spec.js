@@ -8,7 +8,7 @@ const preferences = "devth:hover-preferences:v1";
 async function openMenu(page) {
   await page.getByRole("button", { name: "Search", exact: true }).click();
   const menu = page.getByRole("dialog", { name: "Search", exact: true });
-  await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(23);
+  await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(34);
   return menu;
 }
 

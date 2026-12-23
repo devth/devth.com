@@ -111,7 +111,7 @@ test("the bottom Cmd+K action crumbles away to i told you and stays until restor
   await page.getByRole("button", { name: "Search", exact: true }).click();
   const menu = page.getByRole("dialog", { name: "Search", exact: true });
   const query = menu.getByRole("combobox", { name: "Search pages" });
-  await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(23);
+  await expect(menu.getByRole("listbox", { name: "Pages" }).getByRole("option")).toHaveCount(34);
   await query.fill("glossary");
   await expect(menu.getByRole("listbox", { name: "Pages" })).toContainText("Glossary");
   const button = menu.getByRole("button", { name: "don't press this", exact: true });

@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { describe, it, expect } from "vite-plus/test";
 import { parseHTML } from "linkedom";
 import matter from "gray-matter";
+import { KNOTS } from "../scripts/knots-data.js";
 
 const files = readdirSync("posts").filter((file) => /\.mdx?$/.test(file));
 const read = (path) => readFileSync(join("dist", path), "utf8");
@@ -203,7 +204,7 @@ describe("static publishing contract", () => {
 
   it("indexes original titles and excerpts for lazy global search", () => {
     const index = JSON.parse(read("search.json"));
-    expect(index).toHaveLength(23);
+    expect(index).toHaveLength(34);
     for (const [slug, original] of Object.entries(originalCopy.posts)) {
       expect(index.find((page) => page.path === "/" + slug)).toMatchObject({
         title: original.title,
@@ -249,6 +250,8 @@ describe("static publishing contract", () => {
       "overture/index.html",
       "glossary/index.html",
       "cosmos/index.html",
+      "knots/index.html",
+      ...KNOTS.map((knot) => `knots/${knot.slug}/index.html`),
       ...files.map((f) => f.slice(11).replace(/\.mdx?$/, "/index.html")),
     ];
     for (const path of paths) {
@@ -285,6 +288,8 @@ describe("static publishing contract", () => {
       ["404.html", "/404"],
       ["cosmos/index.html", "/cosmos"],
       ["about/index.html", "/about"],
+      ["knots/index.html", "/knots"],
+      ...KNOTS.map((knot) => [`knots/${knot.slug}/index.html`, `/knots/${knot.slug}`]),
       ...files.map((file) => {
         const slug = file.slice(11).replace(/\.mdx?$/, "");
         return [slug + "/index.html", "/" + slug];
